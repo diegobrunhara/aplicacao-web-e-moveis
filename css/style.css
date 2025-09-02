@@ -1,0 +1,232 @@
+/* Limpa Formatação */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+/* Definição de Cores para o Tema */
+:root {
+    --primary: #051923;
+    --secondary: #003554;
+    --highlight: #ea7317;
+    --white1: #ebebeb;
+    --white2: #f5f5f5;
+    --background: #dedede;
+}
+
+h1 {
+    color: var(--white1);
+    font-size: 4rem;
+}
+
+h2 {
+    color: var(--white2);
+    font-size: 3rem;
+}
+
+h3 {
+    color: var(--secondary);
+    font-size: 1.5rem;
+}
+
+p {
+    text-align: justify;
+    padding: 0 0.5rem 0 0.5rem;
+}
+
+html {
+    font-size: 16px;
+    font-family: Roboto, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+body {
+    background-color: var(--background);
+}
+
+/* Inicia o tema em Grid com áreas para melhor responsividade */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav     nav    nav"
+    "main    main  aside"
+    "footer footer footer";
+  grid-template-columns: 0.5fr 1fr 0.5fr;
+  grid-template-rows: 11rem 3.5rem 1fr auto; /* Espaço fixo pro header e nav, depois porciona o resto para o main/aside e deixa o footer automático com o que sobrar. */
+  min-height: 100vh; /* Fazer o site ocupar 100% da tela do dispositivo */
+}
+
+/* Definido as áreas acima, indicamos que cada uma será um grid */
+.header {
+    grid-area: header;
+    padding: 3.5rem;
+    background-color: var(--primary);
+    text-align: center;
+}
+
+.nav {
+    grid-area: nav;
+    background-color: var(--secondary);
+    padding: 0 1.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 1.2rem;
+}
+
+.nav-list a {
+    color: var(--white2);
+}
+
+.nav-list a:hover {
+    color: var(--highlight);
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.ativa {
+    display: block;
+    background-color: var(--background);
+    grid-area: main;
+    padding: 1rem;
+    margin: 1rem;
+    background-color: var(--white1);
+    border-radius: 0.5rem;
+}
+
+.titulo {
+    background-color: var(--highlight);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+section ul {
+    padding: 1rem;
+}
+
+.aside {
+    grid-area: aside;
+    padding: 1rem;
+    background-color: var(--white1);
+    text-align: center;
+}
+
+.titulo-aside {
+    background-color: var(--white1);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-block: 0.2rem solid;
+}
+
+.images {
+    height: 10rem;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    margin: 1rem 0rem 1rem 0rem;
+    filter:grayscale(80%);
+    transition: 0.5s;
+}
+
+.images:hover {
+    filter:none;
+}
+
+.html5 {
+    background-image: url(../images/html5.svg);
+}
+
+.css3 {
+    background-image: url(../images/css3.svg);
+}
+
+.javascript {
+    background-image: url(../images/javascript.svg);
+}
+
+section ol {
+    padding: 1rem;
+}
+
+section li {
+    padding-bottom: 0.6rem;
+}
+
+section li::marker {
+    padding-left: 1rem;
+}
+
+section a {
+    color: var(--primary);
+}
+
+section a:visited {
+    color: var(--primary);
+}
+
+.form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.form-contato input, .form-contato textarea {
+    padding: 0.5rem;
+    border-radius: 0.2rem;
+    border: 1px solid var(--white2);
+    font-size: 1.1rem;
+}
+
+.form-contato input:focus, .form-contato textarea:focus {
+    border: 1px solid var(--highlight);
+}
+
+.form-contato textarea {
+    height: 10rem;
+    resize: vertical;
+}
+
+.form-contato button {
+    padding: 1rem;
+    background-color: var(--secondary);
+    color: var(--white1);
+    font-size: 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+}
+
+.form-contato button:hover {
+    background-color: var(--primary);
+}
+
+.footer {
+    grid-area: footer;
+    text-align: center;
+    background-color: var(--secondary);
+    color: var(--white1);
+    padding: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "aside"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
