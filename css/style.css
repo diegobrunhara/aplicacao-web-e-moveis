@@ -6,7 +6,7 @@
     text-decoration: none;
 }
 
-/* Definição de Cores para o Tema */
+/* Definição de Cores */
 :root {
     --primary: #051923;
     --secondary: #003554;
@@ -16,6 +16,7 @@
     --background: #dedede;
 }
 
+/* Definição base dos títulos */
 h1 {
     color: var(--white1);
     font-size: 4rem;
@@ -36,6 +37,7 @@ p {
     padding: 0 0.5rem 0 0.5rem;
 }
 
+/* Padroniza todos os tamanhos e indica um tamanho base de pixels para ser usado em "rem" depois, para utilizar na responsividade */
 html {
     font-size: 16px;
     font-family: Roboto, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -48,17 +50,17 @@ body {
 /* Inicia o tema em Grid com áreas para melhor responsividade */
 .layout {
   display: grid;
-  grid-template-areas:
+  grid-template-areas: /* Nomeando as áreas e fazendo um esquema de como ficará disposto */
     "header header header"
     "nav     nav    nav"
     "main    main  aside"
     "footer footer footer";
-  grid-template-columns: 0.5fr 1fr 0.5fr;
+  grid-template-columns: 0.5fr 1fr 0.5fr; /* Divine o site em 3 colunas, sendo a do meio a principal e maior */
   grid-template-rows: 11rem 3.5rem 1fr auto; /* Espaço fixo pro header e nav, depois porciona o resto para o main/aside e deixa o footer automático com o que sobrar. */
-  min-height: 100vh; /* Fazer o site ocupar 100% da tela do dispositivo */
+  min-height: 100vh; /* Faz o site ocupar 100% da tela do dispositivo, dessa forma estica para o footer ficar na parte debaixo do dispositivo */
 }
 
-/* Definido as áreas acima, indicamos que cada uma será um grid */
+/* Definido as áreas acima, fazemos com que cada classe tenha a definição de grid-area conforme nomes definidos acima */
 .header {
     grid-area: header;
     padding: 3.5rem;
@@ -66,6 +68,7 @@ body {
     text-align: center;
 }
 
+/* Início do Menu */
 .nav {
     grid-area: nav;
     background-color: var(--secondary);
@@ -90,11 +93,14 @@ body {
 .nav-list a:hover {
     color: var(--highlight);
 }
+/* Fim do Menu */
 
+/* As páginas que não tiverem a classe ativa, desaparece com elas */
 .pagina {
     display: none;
 }
 
+/* Enquanto páginas com ativa aparecem e são estilizadas */
 .pagina.ativa {
     display: block;
     background-color: var(--background);
@@ -129,6 +135,7 @@ section ul {
     border-block: 0.2rem solid;
 }
 
+/* Imagens laterais da barra aside (html,css,javascript) */
 .images {
     height: 10rem;
     background-repeat: no-repeat;
@@ -175,6 +182,7 @@ section a:visited {
     color: var(--primary);
 }
 
+/* Início Formulário de Contato */
 .form-contato {
     display: flex;
     flex-direction: column;
@@ -210,6 +218,7 @@ section a:visited {
 .form-contato button:hover {
     background-color: var(--primary);
 }
+/* Fim Formulário de Contato */
 
 .footer {
     grid-area: footer;
@@ -219,6 +228,7 @@ section a:visited {
     padding: 1.5rem;
 }
 
+/* Responsividade, para o site se adequar ao tamanho da tela do dispositivo que acessou */
 @media (max-width: 700px) {
   .layout {
     grid-template-areas:

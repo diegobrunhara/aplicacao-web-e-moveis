@@ -10,17 +10,17 @@
 </head>
 
 <body>
-    <div class="layout">
+    <div class="layout"> <!-- Inicia uma DIV Layout para manipular de forma responsiva -->
         <header class="header"><h1>CV Online</h1></header>
         <nav class="nav">
-            <ul class="nav-list">
+            <ul class="nav-list"> <!-- Cria os menus -->
                 <li><a href="#" data-page="sobremim">Sobre</a></li>
                 <li><a href="#" data-page="formacao">Formação</a></li>
                 <li><a href="#" data-page="portfolio">Portfólio</a></li>
                 <li><a href="#" data-page="contato">Contato</a></li>
             </ul>
         </nav>
-        <section id="sobremim" class="pagina ativa">
+        <section id="sobremim" class="pagina ativa"> <!-- Para utilizar um layout de página única, utilizo uma classe que vai se manter ativa quando requisitada, por padrão a primeira -->
             <div class="titulo"><h2>Sobre mim</h2></div>
             <p>Olá! Tudo bem?<br>
             Me chamo Diego Brunhara, sou formado em Gestão de Negócios Imobiliários e atualmente estudo Engenharia de Software pela Uninter.<br><br>
@@ -29,7 +29,7 @@
             </p>
         </section>
         <section id="formacao" class="pagina">
-            <div class="titulo"><h2>Formação</h2></div>
+            <div class="titulo"><h2>Formação</h2></div> <!-- Lista sem ordenação -->
             <ul>
                 <li>Nível de Inglês Fluente</li>
                 <li>Formado em Tecnólogo em Gestão de Negócios Imobiliários pela UNICESUMAR, 2014.</li>
@@ -37,7 +37,7 @@
             </ul>
         </section>
         <section id="portfolio" class="pagina">
-            <div class="titulo"><h2>Portfolio</h2></div>
+            <div class="titulo"><h2>Portfolio</h2></div> <!-- Lista ordenada -->
             <ol>
                 <li><a href="https://premiumcloud.com.br">PremiumCloud - Hospedagem de Sites</a></li>
                 <li><a href="https://celiobrunhara.com">Celio Brunhara Corretor de Imóveis</a></li>
@@ -46,14 +46,14 @@
         <section id="contato" class="pagina">
             <div class="titulo"><h2>Contato</h2></div>
             <p>Ficou alguma dúvida? Entre em contato.</p>
-            <div class="form-contato">
+            <div class="form-contato"> <!-- Formulário de contato -->
                 <input type="text" id="nome" placeholder="Nome">
                 <input type="email" id="email" placeholder="Email">
                 <textarea id="mensagem" placeholder="Mensagem"></textarea>
                 <button type="submit" id="enviar">Enviar</button>
             </div>
         </section>
-        <aside class="aside">
+        <aside class="aside"> <!-- Barra lateral aside -->
             <div class="titulo-aside"><h3>Tecnologias Utilizadas</h3></div>
             <div class="images html5"></div>
             <div class="images css3"></div>
@@ -61,6 +61,6 @@
         </aside>
         <footer class="footer">© 2025 - Diego Brunhara. Todos os direitos reservados.</footer>
     </div>
-    <script src="js/scripts.js"></script>
+    <script src="js/scripts.js"></script> <!-- Javascript para alternar as páginas internas, via classes CSS -->
 </body>
 </html>
